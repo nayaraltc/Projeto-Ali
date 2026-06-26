@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Crono-Sono | Capítulo Lanterna</title>
+
+<style>
+body {
+    margin: 0;
+    background: #000;
+    font-family: Georgia, serif;
+    color: #e6e6e6;
+}
+
+.texto {
+    max-width: 850px;
+    margin: 120px auto;
+    padding: 40px;
+    font-size: 20px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+#luz {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="texto">
+Ontem estavam lá, presente no tempo em que o som das risadas e murmúrios preenchiam o seu espaço.  
+Eles acordam e tudo aquilo que ontem tinha cor, o cronômetro veio de apagar.  
+O ruído das crianças brincando se transformaram em silêncios distantes, as luzes incandescentes apagaram, e agora, o que os ilumina são os feixes luminosos ultrapassando as frestas das suas rachaduras.  
+Onde ele percorre, há quem diga que ele voa, há quem diga que ele rasteja e há quem diga que ele é como uma dessas estruturas antigas; abandonadas; estáticas, onde as lembranças são eternos do que hoje não pode mais ser tocado, guardadas em ruínas que são marcas do que um dia foi vivido.  
+Tempo.
+</div>
+
+<div id="luz"></div>
+
+<script>
+const luz = document.getElementById("luz");
+
+// efeito lanterna (mouse)
+document.addEventListener("mousemove", (e) => {
+    luz.style.background = `
+    radial-gradient(circle 180px at ${e.clientX}px ${e.clientY}px,
+    transparent 0px,
+    rgba(0,0,0,0.98) 200px)
+    `;
+});
+
+// toque (celular)
+document.addEventListener("touchmove", (e) => {
+    let t = e.touches[0];
+    luz.style.background = `
+    radial-gradient(circle 180px at ${t.clientX}px ${t.clientY}px,
+    transparent 0px,
+    rgba(0,0,0,0.98) 200px)
+    `;
+});
+</script>
+
+</body>
+</html>
